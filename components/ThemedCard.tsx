@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, StyleSheet, StyleProp, ViewStyle } from 'react-native'
+import { View, StyleSheet, StyleProp, ViewStyle, useColorScheme } from 'react-native'
 import { Colors } from '../constants/Colors'
 
 interface ThemedCardProps {
@@ -8,16 +8,18 @@ interface ThemedCardProps {
 }
 
 export default function ThemedCard({ children, style }: ThemedCardProps) {
-  return <View style={[styles.card, style]}>{children}</View>
+  const colorScheme = useColorScheme()
+  const theme = colorScheme === 'dark' ? Colors.dark : Colors.light
+
+  return <View style={[styles.card, { backgroundColor: theme.uiBackground }, style]}>{children}</View>
 }
 
 const styles = StyleSheet.create({
-	card: {
-		backgroundColor: Colors.light.uiBackground,
-		padding: 12,
-		borderRadius: 8,
-		shadowColor: '#000',
-		shadowOpacity: 0.1,
-		elevation: 2,
-	},
+  card: {
+    padding: 12,
+    borderRadius: 8,
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    elevation: 2,
+  },
 })
